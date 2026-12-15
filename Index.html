@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<!-- noindex: приберіть цей рядок, коли це буде справжній сайт клієнта -->
+<meta name="robots" content="noindex">
+<title>Фалда ЮА</title>
+<meta name="claude:search" content="Прототип сайту салону штор «Фалда ЮА» з Хмельницького українською. Послуги оформлення вікон під ключ для житла та бізнесу, сервіс прання штор, квіз-калькулятор вартості, ілюстрації прикладів робіт і демонстраційні контакти.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Layout: вікно з фалдами в hero, далі послуги → процес → сервіс → квіз → роботи → контакти */
+:root{--bg:#eff0ec;--surface:#fbfbf8;--fg:#242029;--muted:#635d68;--line:#d6d5cf;--accent:#632a4c;--on-accent:#fff;--brass:#96701f;--sage:#dbe2d8;
+--disp:'Cormorant',Georgia,serif;--body:'Golos Text',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#19161c;--surface:#231f27;--fg:#ece8ee;--muted:#aca4b2;--line:#3a3440;--accent:#d99abf;--on-accent:#24101c;--brass:#d6b163;--sage:#242d28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#19161c;--surface:#231f27;--fg:#ece8ee;--muted:#aca4b2;--line:#3a3440;--accent:#d99abf;--on-accent:#24101c;--brass:#d6b163;--sage:#242d28;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,6.5vw,4.6rem)}h2{font-size:clamp(2rem,4.5vw,3rem)}h3{font-size:1.6rem}
+p{margin:0}a{color:inherit}
+section{padding-block:64px}
+.lead{color:var(--muted);max-width:60ch;margin-top:12px;font-size:1.06rem}
+.btn{display:inline-block;font:600 1rem var(--body);border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);padding:12px 22px;border-radius:3px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{font:700 1.7rem var(--disp);text-decoration:none;white-space:nowrap}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;font-size:.95rem}nav a{text-decoration:none}nav a:hover{color:var(--accent)}
+header .btn{padding:8px 16px;font-size:.92rem}
+@media(max-width:860px){nav{display
+  
