@@ -35,5 +35,285 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .logo{font:700 1.7rem var(--disp);text-decoration:none;white-space:nowrap}.logo span{color:var(--accent)}
 nav{display:flex;gap:22px;font-size:.95rem}nav a{text-decoration:none}nav a:hover{color:var(--accent)}
 header .btn{padding:8px 16px;font-size:.92rem}
-@media(max-width:860px){nav{display
-  
+@media(max-width:860px){nav{display:none}}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding-block:48px}
+.hero>*{min-width:0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* вікно */
+.window{position:relative;aspect-ratio:4/4.4;max-width:100%;background:var(--sage);border-radius:3px;overflow:hidden}
+.pane{position:absolute;inset:11% 12% 12%;background:linear-gradient(#a9c6d6,#dce8e6 70%,#8ea088 70%,#758a72);border:10px solid #f7f5ef}
+.pane::before,.pane::after{content:"";position:absolute;background:#f7f5ef}
+.pane::before{left:calc(50% - 4px);width:8px;top:0;bottom:0}.pane::after{top:30%;height:8px;left:0;right:0}
+.rod{position:absolute;top:5%;left:3%;right:3%;height:7px;background:var(--brass);border-radius:4px;z-index:3}
+.tulle,.drape{position:absolute;top:5.8%;bottom:3%}
+.tulle{left:8%;right:8%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.62) 0 9px,rgba(255,255,255,.22) 18px,rgba(255,255,255,.62) 27px)}
+.drape{width:46%;background:repeating-linear-gradient(90deg,#3f1630 0,#7c3a62 13%,#94507a 17%,#632a4c 24%,#3f1630 33.3%);transition:width .9s cubic-bezier(.6,0,.2,1);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.drape.l{left:4%;border-radius:0 0 30% 4%}.drape.r{right:4%;border-radius:0 0 4% 30%}
+.window.closed .drape{width:46.2%;border-radius:0}
+.window:not(.closed) .drape{width:19%}
+.toggle{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:7px 16px;font:500 .9rem var(--body);cursor:pointer;white-space:nowrap}
+/* послуги */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-top:32px}
+.box{background:var(--surface);border:1px solid var(--line);padding:28px;border-radius:3px}
+.box ul{padding-left:18px;margin:16px 0 0}.box li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chips span{border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:.9rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0;margin:32px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--brass);padding:16px 18px 16px 0}
+.steps li::before{content:counter(s);font:700 2rem var(--disp);color:var(--brass);display:block}
+.steps b{display:block;margin-bottom:4px}.steps p{color:var(--muted);font-size:.94rem}
+.service{background:var(--sage)}
+/* квіз */
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:clamp(18px,4vw,40px);margin-top:32px}
+.bar{height:4px;background:var(--line);margin:10px 0 24px}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.step-no{color:var(--muted);font-size:.9rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:20px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:3px;padding:14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input{margin-top:5px;accent-color:var(--accent)}.opt small{display:block;color:var(--muted)}
+.range{margin-top:22px;max-width:520px}.range label{display:flex;justify-content:space-between;gap:12px;font-weight:500}
+.range input{width:100%;accent-color:var(--accent)}
+.nav-q{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.price{font:700 clamp(2.2rem,6vw,3.4rem) var(--disp);color:var(--accent);font-variant-numeric:tabular-nums;margin:12px 0}
+.table{overflow-x:auto;max-width:600px}table{width:100%;border-collapse:collapse}td{padding:8px 0;border-bottom:1px solid var(--line)}td+td{text-align:right;white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums}
+/* роботи */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.filters button{font:500 .92rem var(--body);background:none;color:var(--fg);border:1px solid var(--line);border-radius:20px;padding:7px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:28px 20px;margin-top:24px}
+.work svg{display:block;width:100%;height:auto;border-radius:3px}
+.work h3{margin-top:12px}.work p{color:var(--muted);font-size:.94rem}
+/* контакти */
+form{display:grid;gap:12px}
+input[type=text],input[type=tel],textarea{width:100%;font:1rem var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:3px;padding:12px}
+label.f{display:grid;gap:4px;font-size:.92rem}
+.contact dt{color:var(--muted);font-size:.88rem;margin-top:16px}.contact dd{margin:0;font-weight:500}
+details{border-bottom:1px solid var(--line);padding-block:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:8px;color:var(--muted);max-width:65ch}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#top">Фалда <span>ЮА</span></a>
+  <nav><a href="#services">Послуги</a><a href="#process">Як працюємо</a><a href="#care">Сервіс</a><a href="#works">Роботи</a><a href="#contacts">Контакти</a></nav>
+  <a class="btn" href="#quiz">Розрахувати</a>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Штори під ключ: від заміру до прання</h1>
+    <p class="lead">Салон текстильного оформлення вікон у Хмельницькому. Підбираємо тканини, шиємо, монтуємо карнизи, навішуємо та доглядаємо за шторами після встановлення. Для дому й бізнесу.</p>
+    <div class="actions"><a class="btn" href="#quiz">Дізнатися орієнтовну вартість</a><a class="btn ghost" href="#contacts">Викликати дизайнера</a></div>
+  </div>
+  <div class="window" id="win">
+    <div class="pane"></div><div class="tulle"></div><div class="drape l"></div><div class="drape r"></div><div class="rod"></div>
+    <button class="toggle" id="toggle" type="button">Закрити штори</button>
+  </div>
+</div>
+
+<section id="services"><div class="wrap">
+  <h2>Одна команда на все вікно</h2>
+  <p class="lead">Вам не треба окремо шукати тканину, швачку, монтажника й пральню. Відповідаємо за результат цілком.</p>
+  <div class="two">
+    <div class="box"><h3>Квартири та будинки</h3><ul>
+      <li>Портьєри, тюль, блекаут для спальні та дитячої</li><li>Римські й рулонні штори для кухні</li><li>Панорамні, еркерні та мансардні вікна</li><li>Покривала й декоративні подушки в тон</li><li>Електрокарнизи та керування зі смартфона</li></ul></div>
+    <div class="box"><h3>Комерційні об’єкти</h3><ul>
+      <li>Ресторани, кав’ярні, банкетні зали</li><li>Готелі, садиби, апартаменти</li><li>Офіси, переговорні, навчальні класи</li><li>Салони краси, клініки, сцени та шоуруми</li><li>Вогнетривкі тканини, договір і безготівковий розрахунок</li></ul></div>
+  </div>
+  <div class="chips"><span>Дизайн і підбір тканин</span><span>Власний пошив</span><span>Карнизи</span><span>Навіска та відпарювання</span><span>Догляд і прання</span></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>Як працюємо</h2>
+  <ol class="steps">
+    <li><b>Виїзд і замір</b><p>Приїжджаємо зі зразками тканин, міряємо вікна та стелю.</p></li>
+    <li><b>Проєкт і кошторис</b><p>Узгоджуємо ескіз, тканини, фурнітуру, ціну та терміни.</p></li>
+    <li><b>Пошив</b><p>Розкроюємо та шиємо у власній майстерні.</p></li>
+    <li><b>Карнизи</b><p>Монтуємо профільні, декоративні або з електроприводом.</p></li>
+    <li><b>Навіска</b><p>Вішаємо, відпарюємо та формуємо фалди на місці.</p></li>
+  </ol>
+</div></section>
+
+<section id="care" class="service"><div class="wrap">
+  <h2>Після встановлення ми не зникаємо</h2>
+  <p class="lead">Прання важких штор удома — це драбина, праска й цілий вихідний. Замовте сервісний виїзд, і ми зробимо все самі.</p>
+  <ol class="steps">
+    <li><b>Знімаємо</b><p>Майстер приїжджає та акуратно знімає штори й тюль.</p></li>
+    <li><b>Перемо</b><p>Прання або хімчистка відповідно до складу тканини.</p></li>
+    <li><b>Прасуємо</b><p>Відпарюємо, перевіряємо шви та стрічку, за потреби ремонтуємо.</p></li>
+    <li><b>Повертаємо й вішаємо</b><p>Привозимо в узгоджений день і відновлюємо фалди.</p></li>
+  </ol>
+  <p class="actions"><a class="btn" href="#contacts">Замовити сервісний виїзд</a></p>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2>Калькулятор вартості</h2>
+  <p class="lead">Кілька запитань — і ви побачите орієнтовний бюджет. Точну ціну визначаємо після заміру.</p>
+  <div class="quiz">
+    <div class="step-no" id="stepNo"></div><div class="bar"><i id="bar"></i></div>
+    <div id="qbody" aria-live="polite"></div>
+    <div class="nav-q"><button class="btn ghost" type="button" id="back">Назад</button><button class="btn" type="button" id="next">Далі</button></div>
+  </div>
+</div></section>
+
+<section id="works"><div class="wrap">
+  <h2>Наші роботи</h2>
+  <p class="lead">Приклади оформлення житлових і комерційних об’єктів. У прототипі замість фотографій тимчасові ілюстрації.</p>
+  <div class="filters" id="filters"><button type="button" data-f="all" aria-pressed="true">Усі</button><button type="button" data-f="home" aria-pressed="false">Житлові</button><button type="button" data-f="biz" aria-pressed="false">Комерційні</button></div>
+  <div class="works" id="gallery"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Часті запитання</h2>
+  <details><summary>Скільки часу займає замовлення?</summary><p>Зазвичай 10–20 робочих днів. Термін залежить від наявності тканини та кількості вікон.</p></details>
+  <details><summary>Чи можна замовити лише пошив або лише карниз?</summary><p>Так. Кожну послугу можна замовити окремо.</p></details>
+  <details><summary>Чи перете ви штори, куплені не у вас?</summary><p>Так, приймаємо їх після огляду тканини та маркування.</p></details>
+  <details><summary>Чи виїжджаєте за межі Хмельницького?</summary><p>Так, по області. Вартість виїзду узгоджуємо заздалегідь.</p></details>
+</div></section>
+
+<section id="contacts"><div class="wrap two">
+  <div class="contact">
+    <h2>Контакти</h2>
+    <dl>
+      <dt>Салон</dt><dd>м. Хмельницький, вул. Прикладна, 12</dd>
+      <dt>Телефон</dt><dd>+38 (067) 000-00-00</dd>
+      <dt>Сервіс і прання</dt><dd>+38 (050) 000-00-00</dd>
+      <dt>Пошта</dt><dd>hello@falda-ua.example</dd>
+      <dt>Графік</dt><dd>Пн–Пт 10:00–19:00, Сб 10:00–16:00, Нд за записом</dd>
+    </dl>
+  </div>
+  <div class="box">
+    <h3>Викликати дизайнера</h3>
+    <form id="lead">
+      <label class="f">Ім’я<input type="text" id="name" required></label>
+      <label class="f">Телефон<input type="tel" id="phone" required></label>
+      <label class="f">Що потрібно оформити<textarea id="msg" rows="3"></textarea></label>
+      <button class="btn" type="submit">Надіслати заявку</button>
+      <p id="sent" role="status"></p>
+    </form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Фалда ЮА. Прототип сайту: контакти, ціни та приклади робіт демонстраційні.</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+$('toggle').onclick=()=>{const c=$('win').classList.toggle('closed');$('toggle').textContent=c?'Відкрити штори':'Закрити штори'};
+
+/* ДЕМО-ЦІНИ (грн) — замініть на прайс салону */
+const P={fabric:{eco:450,mid:850,pro:1600},tulle:{eco:300,mid:500,pro:900},sew:180,roman:{eco:1100,mid:1600,pro:2600},roller:{eco:700,mid:1100,pro:1800},
+rail:{none:0,profile:450,decor:900,electric:2800},motor:6500,install:400,care:650,visit:400,fr:1.25};
+
+const Q=[
+{k:'obj',t:'Який у вас об’єкт?',o:[['flat','Квартира'],['house','Приватний будинок'],['horeca','Ресторан або готель'],['office','Офіс, салон, інший бізнес']]},
+{k:'type',t:'Що плануєте?',o:[['full','Портьєри + тюль'],['drape','Лише портьєри'],['tulle','Лише тюль'],['roman','Римські штори'],['roller','Рулонні штори']]},
+{k:'size',t:'Скільки вікон і якого розміру?'},
+{k:'fab',t:'Який рівень тканини?',o:[['eco','Базовий','Практичні тканини'],['mid','Оптимальний','Велюр, льон, блекаут'],['pro','Преміум','Європейські колекції']]},
+{k:'rail',t:'Чи потрібен карниз?',o:[['none','Вже є'],['profile','Стельовий профільний'],['decor','Декоративний'],['electric','З електроприводом']]},
+{k:'extra',t:'Додаткові послуги',multi:true,o:[['install','Навіска та відпарювання'],['care','Сервіс: зняти, випрати, повернути й навісити','Один виїзд у майбутньому'],['fr','Вогнетривка обробка','Для комерційних приміщень']]}
+];
+const A={obj:'flat',type:'full',n:3,w:2,h:2.7,fab:'mid',rail:'profile',extra:['install']};
+const steps=()=>Q.filter(q=>!(q.k==='rail'&&(A.type==='roman'||A.type==='roller')));
+let i=0;
+const num=v=>v.toLocaleString('uk-UA');
+
+function calc(){
+  const {n,w,h,fab,type}=A, rows=[], tall=h>2.8?1.25:1, fr=A.extra.includes('fr')?P.fr:1;
+  let goods=0;
+  if(type==='roman'||type==='roller') goods=P[type][fab]*Math.max(w*h,1)*n;
+  else{
+    const m=w*2.2*n;
+    if(type!=='tulle') goods+=m*(P.fabric[fab]+P.sew)*tall;
+    if(type!=='drape') goods+=m*(P.tulle[fab]+P.sew)*tall;
+  }
+  rows.push(['Тканина та пошив',goods*fr]);
+  if(steps().some(q=>q.k==='rail')&&A.rail!=='none') rows.push(['Карнизи з монтажем',(P.rail[A.rail]*(w+0.4)+(A.rail==='electric'?P.motor:0))*n]);
+  if(A.extra.includes('install')) rows.push(['Навіска та відпарювання',P.install*n]);
+  if(A.extra.includes('care')) rows.push(['Сервісний виїзд із пранням',P.care*n+P.visit]);
+  let sum=rows.reduce((s,r)=>s[1]+r[1],0);
+  if(n>=10){rows.push(['Знижка за обсяг, 7%',-sum*0.07]);sum*=0.93}
+  return {rows,sum};
+}
+const round=v=>Math.round(v/100)*100;
+function summary(){
+  const lab=(k)=>Q.find(q=>q.k===k).o.find(o=>o[0]===A[k])[1];
+  const {sum}=calc();
+  return `Фалда ЮА, попередній розрахунок: ${lab('obj')}; ${lab('type')}; вікон: ${A.n}, ${num(A.w)}×${num(A.h)} м; тканина: ${lab('fab')}. Орієнтовно ${num(round(sum*.9))}–${num(round(sum*1.15))} грн.`;
+}
+function render(){
+  const S=steps(), done=i>=S.length, b=$('qbody');
+  $('stepNo').textContent=done?'Ваш результат':`Крок ${i+1} з ${S.length}`;
+  $('bar').style.width=(done?100:(i+1)/S.length*100)+'%';
+  $('back').disabled=i===0;
+  $('next').textContent=done?'Почати спочатку':i===S.length-1?'Показати вартість':'Далі';
+  if(done){
+    const {rows,sum}=calc();
+    b.innerHTML=`<h3>Орієнтовна вартість</h3><div class="price">${num(round(sum*.9))} – ${num(round(sum*1.15))} грн</div>
+    <div class="table"><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${num(round(r[1]))} грн</td></tr>`).join('')}</table></div>
+    <p class="lead">Демонстраційні ціни, не є пропозицією. Виїзд із замірами уточнить кошторис.</p>
+    <p class="actions"><button class="btn" type="button" id="use">Додати до заявки</button><button class="btn ghost" type="button" id="copy">Скопіювати розрахунок</button></p>`;
+    $('use').onclick=()=>{$('msg').value=summary();$('contacts').scrollIntoView()};
+    $('copy').onclick=e=>{const t=e.target;navigator.clipboard.writeText(summary()).then(()=>t.textContent='Скопійовано').catch(()=>{$('msg').value=summary();t.textContent='Текст додано у форму нижче'})};
+    return;
+  }
+  const q=S[i];
+  if(q.k==='size'){
+    const r=(k,l,min,max,st,u)=>`<div class="range"><label for="r-${k}"><span>${l}</span><span id="v-${k}">${num(A[k])}${u}</span></label><input type="range" id="r-${k}" data-k="${k}" data-u="${u}" min="${min}" max="${max}" step="${st}" value="${A[k]}"></div>`;
+    b.innerHTML=`<h3>${q.t}</h3>${r('n','Кількість вікон',1,40,1,'')}${r('w','Середня ширина карниза',1,6,0.1,' м')}${r('h','Висота від карниза до підлоги',1.2,4.5,0.1,' м')}`;
+    b.querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=el.dataset.k;A[k]=+el.value;$('v-'+k).textContent=num(A[k])+el.dataset.u});
+    return;
+  }
+  b.innerHTML=`<fieldset><legend><h3>${q.t}</h3></legend><div class="opts">${q.o.map(([v,l,s])=>`<label class="opt"><input type="${q.multi?'checkbox':'radio'}" name="${q.k}" id="${q.k}-${v}" value="${v}" ${(q.multi?A[q.k].includes(v):A[q.k]===v)?'checked':''}><span>${l}${s?`<small>${s}</small>`:''}</span></label>`).join('')}</div></fieldset>`;
+  b.querySelectorAll('input').forEach(el=>el.onchange=()=>{A[q.k]=q.multi?[...b.querySelectorAll('input:checked')].map(x=>x.value):el.value});
+}
+$('next').onclick=()=>{i=i>=steps().length?0:i+1;render()};
+$('back').onclick=()=>{i--;render()};
+render();
+
+/* Ілюстрації робіт */
+function drape(x,y,w,h,c,tie){
+  let s=tie?`<path d="M${x} ${y}h${w}C${x+w*.9} ${y+h*.35} ${x+w*.35} ${y+h*.5} ${x+w*.4} ${y+h*.62}C${x+w*.5} ${y+h*.75} ${x+w*.7} ${y+h*.85} ${x+w*.75} ${y+h}H${x}Z" fill="${c}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  for(let k=1;k<4;k++){const px=x+w*k/4;s+=`<path d="M${px} ${y}Q${tie?x+w*.25:px+4} ${y+h*.6} ${tie?x+w*k/5:px} ${y+h}" stroke="#000" stroke-opacity=".22" stroke-width="5" fill="none"/>`}
+  return s;
+}
+const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bcd4de" stroke="#f8f6f1" stroke-width="7"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h*.35}h${w}" stroke="#f8f6f1" stroke-width="4"/>`;
+const rod=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="5" rx="2" fill="#8d6a22"/>`;
+const floor=c=>`<rect y="240" width="400" height="60" fill="${c}"/>`;
+const bg=c=>`<rect width="400" height="300" fill="${c}"/>`;
+const tulle=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" opacity=".45"/>`+Array.from({length:Math.floor(w/16)},(_,k)=>`<path d="M${x+8+k*16} ${y}v${h}" stroke="#fff" stroke-width="4" opacity=".55"/>`).join('');
+const roman=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`+[1,2,3].map(k=>`<path d="M${x} ${y+h*k/4}q${w/2} 10 ${w} 0" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none"/>`).join('');
+
+const W=[
+{c:'home',n:'Вітальня у квартирі',d:'Портьєри з підхватами, легкий тюль, декоративний карниз.',s:bg('#d9d3c8')+floor('#a98a68')+win(100,50,200,160)+tulle(85,35,230,205)+rod(50,30,300)+drape(60,34,80,212,'#35595c',1)+`<g transform="translate(400 0) scale(-1 1)">${drape(60,34,80,212,'#35595c',1)}</g><rect x="140" y="214" width="120" height="40" rx="12" fill="#c99a4b"/>`},
+{c:'home',n:'Спальня в будинку',d:'Щільні блекаут-штори на стельовому карнизі.',s:bg('#b9bfcd')+floor('#8b7765')+win(120,55,160,140)+rod(20,18,360)+drape(30,22,110,224,'#3b3a63')+drape(260,22,110,224,'#3b3a63')+`<rect x="130" y="215" width="140" height="55" fill="#efe9e0"/><rect x="130" y="240" width="140" height="35" fill="#7b4a6b"/>`},
+{c:'home',n:'Кухня-їдальня',d:'Римські штори з натурального льону.',s:bg('#e4e2d6')+floor('#b79c7a')+win(50,50,125,130)+win(225,50,125,130)+roman(44,42,137,78,'#a9a27f')+roman(219,42,137,78,'#a9a27f')+`<rect x="90" y="220" width="220" height="10" fill="#6d5443"/><path d="M110 230v50M290 230v50" stroke="#6d5443" stroke-width="9"/>`},
+{c:'biz',n:'Ресторанний зал',d:'Важкі портьєри з вогнетривкої тканини на трьох вікнах.',s:bg('#4a3b3f')+floor('#2f2628')+[30,155,280].map(x=>win(x,55,90,160)+rod(x-18,35,126)+drape(x-14,38,42,205,'#8a2f3d',1)+`<g transform="translate(${2*x+90} 0) scale(-1 1)">${drape(x-14,38,42,205,'#8a2f3d',1)}</g>`).join('')+[90,310].map(x=>`<ellipse cx="${x}" cy="255" rx="45" ry="10" fill="#e9dfd2"/><path d="M${x} 255v35" stroke="#c9b79c" stroke-width="6"/>`).join('')},
+{c:'biz',n:'Офіс з переговорною',d:'Рулонні штори з захистом від сонця.',s:bg('#d5dade')+floor('#8f969b')+[30,155,280].map((x,k)=>win(x,45,90,165)+`<rect x="${x-3}" y="38" width="96" height="${[95,130,70][k]}" fill="#5d7480"/><rect x="${x-3}" y="${38+[95,130,70][k]}" width="96" height="6" fill="#33454f"/>`).join('')+`<rect x="80" y="245" width="240" height="14" rx="7" fill="#4d4a48"/>`},
+{c:'biz',n:'Готельний номер',d:'Тюль і блекаут в єдиному стилі для всіх номерів.',s:bg('#cfc5b4')+floor('#6f5a49')+win(70,45,260,185)+tulle(70,30,260,212)+rod(30,26,340)+drape(38,30,65,214,'#6b6a45')+drape(297,30,65,214,'#6b6a45')+`<rect x="150" y="225" width="100" height="45" rx="8" fill="#8c5b3f"/>`}
+];
+function gallery(f){$('gallery').innerHTML=W.filter(w=>f==='all'||w.c===f).map(w=>`<article class="work"><svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: ${w.n}">${w.s}</svg><h3>${w.n}</h3><p>${w.d}</p></article>`).join('')}
+gallery('all');
+$('filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;[...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));gallery(f)};
+/* Вставте сюди ключ з web3forms.com, щоб заявки приходили на пошту */
+const FORM_KEY='';
+$('lead').onsubmit=async e=>{
+  e.preventDefault();
+  const out=$('sent'),btn=e.target.querySelector('button');
+  if(!FORM_KEY){out.textContent='Це прототип: заявка нікуди не надсилається.';return}
+  btn.disabled=true;out.textContent='Надсилаємо…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:FORM_KEY,subject:'Заявка з сайту',name:$('name').value,phone:$('phone').value,message:$('msg').value})});
+    const j=await r.json();
+    if(!j.success)throw 0;
+    out.textContent='Дякуємо! Заявку надіслано.';e.target.reset();
+  }catch(x){out.textContent='Не вдалося надіслати. Зателефонуйте нам, будь ласка.'}
+  btn.disabled=false;
+};
+</script>
+</body>
+</html>
