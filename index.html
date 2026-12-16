@@ -202,7 +202,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <footer><div class="wrap">© 2026 Фалда ЮА. Прототип сайту: контакти, ціни та приклади робіт демонстраційні.</div></footer>
 
 <script>
-const $=id=>document.getElementById(id);$('toggle').onclick=()=>{const c=$('win').classList.toggle('closed');$('toggle').textContent=c?'Відкрити штори':'Закрити штори'};
+const $=id=>document.getElementById(id);
+$('toggle').onclick=()=>{const c=$('win').classList.toggle('closed');$('toggle').textContent=c?'Відкрити штори':'Закрити штори'};
 
 /* ДЕМО-ЦІНИ (грн) — замініть на прайс салону */
 const P={fabric:{eco:450,mid:850,pro:1600},tulle:{eco:300,mid:500,pro:900},sew:180,roman:{eco:1100,mid:1600,pro:2600},roller:{eco:700,mid:1100,pro:1800},
@@ -275,37 +276,27 @@ $('back').onclick=()=>{i--;render()};
 render();
 
 /* Приклади робіт */
-function drape(x,y,w,h,c,tie){
-  let s=tie?`<path d="M${x} ${y}h${w}C${x+w*.9} ${y+h*.35} ${x+w*.35} ${y+h*.5} ${x+w*.4} ${y+h*.62}C${x+w*.5} ${y+h*.75} ${x+w*.7} ${y+h*.85} ${x+w*.75} ${y+h}H${x}Z" fill="${c}"/>`:`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
-  for(let k=1;k<4;k++){const px=x+w*k/4;s+=`<path d="M${px} ${y}Q${tie?x+w*.25:px+4} ${y+h*.6} ${tie?x+w*k/5:px} ${y+h}" stroke="#000" stroke-opacity=".22" stroke-width="5" fill="none"/>`}
-  return s;
-}
-const win=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bcd4de" stroke="#f8f6f1" stroke-width="7"/><path d="M${x+w/2} ${y}v${h}M${x} ${y+h*.35}h${w}" stroke="#f8f6f1" stroke-width="4"/>`;
-const rod=(x,y,w)=>`<rect x="${x}" y="${y}" width="${w}" height="5" rx="2" fill="#8d6a22"/>`;
-const floor=c=>`<rect y="240" width="400" height="60" fill="${c}"/>`;
-const bg=c=>`<rect width="400" height="300" fill="${c}"/>`;
-const tulle=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" opacity=".45"/>`+Array.from({length:Math.floor(w/16)},(_,k)=>`<path d="M${x+8+k*16} ${y}v${h}" stroke="#fff" stroke-width="4" opacity=".55"/>`).join('');
-const roman=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`+[1,2,3].map(k=>`<path d="M${x} ${y+h*k/4}q${w/2} 10 ${w} 0" stroke="#000" stroke-opacity=".25" stroke-width="3" fill="none"/>`).join('');
-
 const W=[
 {c:'home',n:'Вітальня у квартирі',d:'Портьєри з підхватами, легкий тюль, декоративний карниз.',img:'livingroom.jpeg'},
-{c:'home',n:'Спальня в будинку',d:'Щільні блекаут-штори на стельовому карнизі.',img:'Bedroom.jpeg'},
+{c:'home',n:'Спальня в будинку',d:'Щільні блекаут-штори на стельовому карнизі.',img:'bedroom.jpeg'},
 {c:'home',n:'Кухня-їдальня',d:'Римські штори з натурального льону.',img:'kitchen.jpeg'},
-{c:'biz',n:'Ресторанний зал',d:'Важкі портьєри з вогнетривкої тканини на трьох вікнах.',s:bg('#4a3b3f')+floor('#2f2628')+[30,155,280].map(x=>win(x,55,90,160)+rod(x-18,35,126)+drape(x-14,38,42,205,'#8a2f3d',1)+`<g transform="translate(${2*x+90} 0) scale(-1 1)">${drape(x-14,38,42,205,'#8a2f3d',1)}</g>`).join('')+[90,310].map(x=>`<ellipse cx="${x}" cy="255" rx="45" ry="10" fill="#e9dfd2"/><path d="M${x} 255v35" stroke="#c9b79c" stroke-width="6"/>`).join('')},
-{c:'biz',n:'Офіс з переговорною',d:'Рулонні штори з захистом від сонця.',s:bg('#d5dade')+floor('#8f969b')+[30,155,280].map((x,k)=>win(x,45,90,165)+`<rect x="${x-3}" y="38" width="96" height="${[95,130,70][k]}" fill="#5d7480"/><rect x="${x-3}" y="${38+[95,130,70][k]}" width="96" height="6" fill="#33454f"/>`).join('')+`<rect x="80" y="245" width="240" height="14" rx="7" fill="#4d4a48"/>`},
-{c:'biz',n:'Готельний номер',d:'Тюль і блекаут в єдиному стилі для всіх номерів.',s:bg('#cfc5b4')+floor('#6f5a49')+win(70,45,260,185)+tulle(70,30,260,212)+rod(30,26,340)+drape(38,30,65,214,'#6b6a45')+drape(297,30,65,214,'#6b6a45')+`<rect x="150" y="225" width="100" height="45" rx="8" fill="#8c5b3f"/>`}
+{c:'biz',n:'Ресторанний зал',d:'Важкі портьєри з вогнетривкої тканини на трьох вікнах.',img:'restaurant.jpeg'},
+{c:'biz',n:'Офіс з переговорною',d:'Рулонні штори з захистом від сонця.',img:'office.jpeg'},
+{c:'biz',n:'Готельний номер',d:'Тюль і блекаут в єдиному стилі для всіх номерів.',img:'hotel.jpeg'}
 ];
 
 function gallery(f){
-  $('gallery').innerHTML=W.filter(w=>f==='all'||w.c===f).map(w=>{
-    const media=w.img
-      ? `<img src="${w.img}" alt="${w.n}" loading="lazy">`
-      : `<svg viewBox="0 0 400 300" role="img" aria-label="Ілюстрація: ${w.n}">${w.s}</svg>`;
-    return `<article class="work">${media}<h3>${w.n}</h3><p>${w.d}</p></article>`;
-  }).join('');
+  $('gallery').innerHTML=W.filter(w=>f==='all'||w.c===f).map(w=>`
+    <article class="work">
+      <img src="${w.img}" alt="${w.n}" loading="lazy">
+      <h3>${w.n}</h3>
+      <p>${w.d}</p>
+    </article>
+  `).join('');
 }
 gallery('all');
 $('filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;[...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));gallery(f)};
+
 /* Вставте сюди ключ з web3forms.com, щоб заявки приходили на пошту */
 const FORM_KEY='';
 $('lead').onsubmit=async e=>{
