@@ -297,22 +297,30 @@ function gallery(f){
 gallery('all');
 $('filters').onclick=e=>{const f=e.target.dataset.f;if(!f)return;[...$('filters').children].forEach(b=>b.setAttribute('aria-pressed',b===e.target));gallery(f)};
 
-/* Вставте сюди ключ з web3forms.com, щоб заявки приходили на пошту */
-const FORM_KEY='';
-$('lead').onsubmit=async e=>{
+/* Відправка заявки у Make webhook */
+const MAKE_WEBHOOK_URL = 'https://hook.eu1.make.com/attcplagl2wa8i3lhuiyly7ac4l6kr9r';
+$('lead').onsubmit = async e => {
   e.preventDefault();
-  const out=$('sent'),btn=e.target.querySelector('button');
-  if(!FORM_KEY){out.textContent='Це прототип: заявка нікуди не надсилається.';return}
-  btn.disabled=true;out.textContent='Надсилаємо…';
-  try{
-    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:'Заявка з сайту',name:$('name').value,phone:$('phone').value,message:$('msg').value})});
-    const j=await r.json();
-    if(!j.success)throw 0;
-    out.textContent='Дякуємо! Заявку надіслано.';e.target.reset();
-  }catch(x){out.textContent='Не вдалося надіслати. Зателефонуйте нам, будь ласка.'}
-  btn.disabled=false;
+  const out = $('sent'), btn = e.target.querySelector('button');
+  btn.disabled = true; out.textContent = 'Надсилаємо…';
+  try {
+    const r = await fetch(MAKE_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: $('name').value.trim(),
+        phone: $('phone').value.trim(),
+        message: $('msg').value.trim(),
+        createdAt: new Date().toLocaleString('uk-UA')
+      })
+    });
+    if (!r.ok) throw new Error();
+    out.textContent = 'Дякуємо! Заявку надіслано.'; e.target.reset();
+  } catch (x) {
+    out.textContent = 'Не вдалося надіслати. Зателефонуйте нам, будь ласка.';
+  }
+  btn.disabled = false;
 };
-</script>
+
 </body>
 </html>
