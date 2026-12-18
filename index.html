@@ -306,7 +306,6 @@ $('lead').onsubmit = async e => {
   try {
     const r = await fetch(MAKE_WEBHOOK_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: $('name').value.trim(),
         phone: $('phone').value.trim(),
